@@ -1,0 +1,13 @@
+<!doctype html>
+<html lang="fa" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>{{book.title}} | کتابستان دری</title><link rel="stylesheet" href="/static/style.css"></head>
+<body><header><nav><a class="brand" href="/">📚 کتابستان دری</a><div class="navlinks"><a href="/">خانه</a><a href="/admin/login">مدیریت</a></div></nav></header>
+<main class="section"><a class="back" href="/">← برگشت به کتابخانه</a>
+<div class="detail"><div class="detail-cover">{% if book.cover %}<img src="/download/{{ book.cover }}" alt="جلد {{ book.title }}">{% else %}📖{% endif %}</div>
+<div class="detail-info"><span class="tag">{{book.category}}</span><h1>{{book.title}}</h1><h3>{{book.author}}</h3><div class="big-rating">⭐ {{book.avg_rating or 0}} <small>از ۵ · {{book.rating_count}} رأی</small></div><p>{{book.description}}</p>
+<div class="notice">⚖️ فقط آثاری را منتشر کنید که اجازه قانونی انتشارشان را دارید.</div>
+<div class="actions">
+{% if user %}<form method="post" action="/favorite/{{book.id}}"><button class="btn secondary" type="submit">{% if is_favorite %}♥ حذف از علاقه‌مندی{% else %}♡ افزودن به علاقه‌مندی{% endif %}</button></form>
+<form method="post" action="/rate/{{book.id}}" class="rate-form"><select name="rating"><option value="">امتیاز</option>{% for n in range(5,0,-1) %}<option value="{{n}}" {% if my_rating==n %}selected{% endif %}>{{n}} ⭐</option>{% endfor %}</select><button class="btn" type="submit">ثبت امتیاز</button></form>{% endif %}</div>
+{% if book.filename %}<a class="btn" href="/download/{{book.filename}}" target="_blank" rel="noopener">📖 مطالعه / باز کردن فایل</a>{% else %}<span class="muted">فایل مطالعه برای این کتاب اضافه نشده است.</span>{% endif %}
+</div></div></main><footer><b>📚 کتابستان دری</b><span>© 2026</span></footer></body></html>
