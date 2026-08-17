@@ -1,0 +1,7 @@
+<!doctype html>
+<html lang="fa" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ورود مدیریت | کتابستان دری</title><link rel="stylesheet" href="/static/style.css"></head>
+<body><main class="login"><div class="login-card"><a class="brand" href="/">📚 کتابستان دری</a><h1>ورود به مدیریت</h1>
+{% with messages=get_flashed_messages() %}{% for m in messages %}<div class="alert error">{{m}}</div>{% endfor %}{% endwith %}
+<form method="post"><label>نام کاربری<input name="username" autocomplete="username" required></label><label>رمز عبور<input type="password" name="password" autocomplete="current-password" required></label><button class="btn" type="submit">ورود</button></form>
+<p class="muted">برای امنیت، ADMIN_PASSWORD را در محیط تولید تغییر دهید.</p></div></main></body></html>
