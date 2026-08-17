@@ -1,0 +1,22 @@
+<!doctype html>
+<html lang="fa" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>پروفایل | کتابستان دری</title><link rel="stylesheet" href="/static/style.css"></head>
+<body>
+<header><nav><a class="brand" href="/">📚 کتابستان دری</a><div class="navlinks"><a href="/">خانه</a><a href="/profile">پروفایل</a><a href="/logout">خروج</a></div></nav></header>
+<main class="section">
+{% with messages=get_flashed_messages(with_categories=true) %}{% for c,m in messages %}<div class="alert {{c}}">{{m}}</div>{% endfor %}{% endwith %}
+<div class="profile-hero"><div><span class="eyebrow">حساب کاربری</span><h1>سلام، {{user.username}} 👋</h1><p>کتاب‌های مورد علاقه و امتیازهای ثبت‌شده‌ات را از اینجا مدیریت کن.</p></div><div class="profile-count"><b>{{favorites|length}}</b><span>علاقه‌مندی</span></div></div>
+
+<section class="profile-section"><div class="section-title"><div><h2>❤️ علاقه‌مندی‌های من</h2><span>کتاب‌هایی که ذخیره کرده‌ای</span></div></div>
+<div class="grid">
+{% for b in favorites %}<article class="card"><div class="cover">{% if b.cover %}<img src="/download/{{b.cover}}" alt="جلد {{b.title}}">{% else %}📖{% endif %}</div><span class="tag">{{b.category}}</span><h3>{{b.title}}</h3><div class="muted">{{b.author}}</div><div class="rating">⭐ {{b.avg_rating or 0}} ({{b.rating_count}})</div><a class="read" href="/book/{{b.id}}">مشاهده کتاب ←</a></article>
+{% else %}<div class="empty"><b>هنوز کتابی ذخیره نکرده‌ای.</b><p>از صفحه هر کتاب روی «افزودن به علاقه‌مندی» بزن.</p></div>{% endfor %}
+</div></section>
+
+<section class="profile-two">
+<div class="panel"><h2>⭐ امتیازهای من</h2>{% for r in ratings %}<div class="rating-row"><b>{{r.title}}</b><span>{{r.rating}} ⭐</span></div>{% else %}<p class="muted">هنوز امتیازی ثبت نکرده‌ای.</p>{% endfor %}</div>
+<div class="panel"><h2>🔐 تغییر رمز عبور</h2><form method="post" action="/profile/password"><label>رمز فعلی<input type="password" name="old_password" required></label><label>رمز جدید<input type="password" name="new_password" required minlength="6"></label><button class="btn" type="submit">تغییر رمز</button></form></div>
+</section>
+</main>
+<footer><b>📚 کتابستان دری</b><span>© 2026</span></footer>
+</body></html>

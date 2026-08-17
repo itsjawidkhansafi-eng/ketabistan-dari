@@ -1,0 +1,18 @@
+<!doctype html>
+<html lang="fa" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>پنل مدیریت | کتابستان دری</title><link rel="stylesheet" href="/static/style.css"></head>
+<body><header><nav><a class="brand" href="/">📚 کتابستان دری</a><div><a href="/">سایت</a> · <a href="/admin/logout">خروج</a></div></nav></header>
+<main class="section">
+<div class="admin-head"><div><span class="eyebrow">مدیریت محتوا</span><h1>پنل مدیریت کتاب‌ها</h1></div><a class="btn secondary" href="/">مشاهده سایت</a></div>
+<div class="stats"><div><b>{{stats.total}}</b><span>کل کتاب‌ها</span></div><div><b>{{stats.files}}</b><span>دارای فایل</span></div><div><b>{{stats.categories}}</b><span>دسته فعال</span></div><div><b>{{stats.users}}</b><span>کاربر</span></div><div><b>{{stats.ratings}}</b><span>امتیاز</span></div><div><b>{{stats.favorites}}</b><span>علاقه‌مندی</span></div></div>
+{% with messages=get_flashed_messages(with_categories=true) %}{% for cat,m in messages %}<div class="alert {{cat}}">{{m}}</div>{% endfor %}{% endwith %}
+<div class="admin-layout"><section class="admin panel"><h2>افزودن کتاب</h2>
+<form method="post" enctype="multipart/form-data">
+<label>عنوان کتاب<input name="title" required></label><label>نویسنده<input name="author" required></label>
+<label>دسته‌بندی<select name="category"><option>رشد فردی</option><option>روان‌شناسی</option><option>فلسفه</option><option>کسب‌وکار</option><option>علم</option><option>رمان</option></select></label>
+<label>توضیحات<textarea name="description" required></textarea></label>
+<label>فایل کتاب <small>PDF یا EPUB</small><input name="file" type="file" accept=".pdf,.epub"></label>
+<label>جلد کتاب <small>JPG / PNG / WEBP</small><input name="cover" type="file" accept=".jpg,.jpeg,.png,.webp"></label>
+<button class="btn" type="submit">➕ افزودن کتاب</button></form></section>
+<section><h2>کتاب‌های ثبت‌شده</h2>{% for b in books %}<div class="adminrow"><div class="adminbook">{% if b.cover %}<img src="/download/{{b.cover}}" alt="">{% else %}<span>📖</span>{% endif %}<div><b>{{b.title}}</b><span>{{b.author}} • {{b.category}}</span></div></div><a class="edit" href="/admin/edit/{{b.id}}">ویرایش</a><form method="post" action="/admin/delete/{{b.id}}" onsubmit="return confirm('این کتاب حذف شود؟')"><button class="danger">حذف</button></form></div>{% else %}<p>کتابی ثبت نشده.</p>{% endfor %}</section></div>
+</main></body></html>

@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>کتابستان دری | کتابخانه آنلاین</title><link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+<header><nav><a class="brand" href="/">📚 کتابستان دری</a><div class="navlinks"><a href="/">خانه</a><a href="#books">کتابخانه</a><a href="#categories">دسته‌ها</a>
+{% if user %}<a href="/logout">خروج ({{user.username}})</a>{% else %}<a href="/login">ورود</a><a href="/register">ثبت‌نام</a>{% endif %}
+<a href="/admin/login">مدیریت</a></div></nav></header>
+<main>
+<section class="hero">
+  <div><span class="eyebrow">کتابخانه آنلاین دری</span><h1>دانش را به زبان خودت بخوان.</h1>
+  <p>یک کتابخانه ساده، سریع و مرتب برای معرفی و مطالعه آثار و ترجمه‌های مجاز.</p>
+  <div><a class="btn" href="#books">📚 ورود به کتابخانه</a><a class="btn secondary" href="#categories">دسته‌بندی‌ها</a></div></div>
+  <div class="hero-book"><div class="book3d">📖</div><div class="hero-stat"><b>{{ total }}</b><span>کتاب ثبت‌شده</span></div></div>
+</section>
+
+<section id="categories" class="section">
+<div class="section-title"><div><h2>دسته‌بندی‌ها</h2><span>برای پیدا کردن سریع‌تر انتخاب کن</span></div></div>
+<div class="category-grid">
+<a class="category {% if active_category=='همه' %}active{% endif %}" href="/#books">📚<b>همه</b><small>{{ total }} کتاب</small></a>
+{% for c in categories %}<a class="category {% if active_category==c.category %}active{% endif %}" href="/?category={{ c.category|urlencode }}#books">📖<b>{{ c.category }}</b><small>{{ c.count }} کتاب</small></a>{% endfor %}
+</div></section>
+
+<section id="books" class="section">
+<div class="library-head"><div><h2>کتابخانه</h2><p>{% if q or active_category!='همه' %}نتایج فیلترشده{% else %}جدیدترین کتاب‌های اضافه‌شده{% endif %}</p></div>
+<form class="search" action="/" method="get"><input name="q" value="{{ q }}" placeholder="🔎 عنوان، نویسنده یا توضیحات...">{% if active_category!='همه' %}<input type="hidden" name="category" value="{{ active_category }}">{% endif %}<button class="btn" type="submit">جستجو</button></form></div>
+<div class="grid">
+{% for b in books %}
+<article class="card">
+<div class="cover">{% if b.cover %}<img src="/download/{{ b.cover }}" alt="جلد {{ b.title }}">{% else %}📖{% endif %}</div>
+<span class="tag">{{b.category}}</span><h3>{{b.title}}</h3><div class="muted">{{b.author}}</div><div class="rating">⭐ {{b.avg_rating or 0}} <small>({{b.rating_count}})</small> · ❤️ {{b.favorite_count}}</div>
+<p>{{b.description}}</p><a class="read" href="/book/{{b.id}}">مشاهده کتاب ←</a>
+{% if user %}<form method="post" action="/favorite/{{b.id}}" class="inline-fav"><button title="علاقه‌مندی" class="{% if b.id in fav_ids %}fav-on{% endif %}">♥</button></form>{% endif %}
+</article>
+{% else %}<div class="empty"><b>کتابی پیدا نشد.</b><p>عبارت جستجو یا دسته‌بندی را تغییر بده.</p><a class="btn" href="/">نمایش همه کتاب‌ها</a></div>{% endfor %}
+</div></section>
+<section class="cta"><h2>کتاب بعدی تو کدام است؟</h2><p>پیدا کن، بخوان و چیزهای تازه یاد بگیر.</p><a class="btn" href="#books">شروع مطالعه</a></section>
+</main>
+<footer><b>📚 کتابستان دری</b><span>© 2026</span><span>انتشار آثار دارای کپی‌رایت فقط با اجازه صاحب حق نشر</span></footer>
+</body></html>
